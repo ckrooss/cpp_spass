@@ -1,7 +1,6 @@
 module;
-#include <iostream>
-
 export module bar;
+import std;
 export namespace bar
 {
 	void printLine(std::string_view sv)
