@@ -1,4 +1,7 @@
 cmake_minimum_required(VERSION 3.31)
+
+set(CMAKE_CXX_STDLIB_MODULES_JSON "/opt/homebrew/opt/llvm/lib/c++/libc++.modules.json")
+
 project(Project)
 
 enable_testing()
@@ -18,7 +21,7 @@ endif()
 add_compile_options(-Wall -Wextra -Werror)
 
 include(cmake/CPM.cmake)
-CPMAddPackage("gh:fmtlib/fmt#12.2.0")
+CPMAddPackage("gh:fmtlib/fmt#12.2.1")
 CPMAddPackage("gh:nlohmann/json@3.12.0")
 CPMAddPackage("gh:catchorg/Catch2@3.16.0")
 CPMAddPackage("gh:google/googletest@1.18.0")
@@ -36,6 +39,11 @@ CPMFindPackage(
         "MP_UNITS_BUILD_INSTALL OFF"
         "MP_UNITS_USE_LIBFMT ON"
 #        "MP_UNITS_BUILD_CXX_MODULES ON"
+)
+
+target_compile_definitions(fmt-module PRIVATE
+        FMT_IMPORT_STD=1
+        FMT_USE_FCNTL=1
 )
 
 add_subdirectory(jthread)
@@ -60,3 +68,4 @@ add_subdirectory(allocators)
 add_subdirectory(statemachine)
 add_subdirectory(slow_copy)
 add_subdirectory(mp-units-examples)
+add_subdirectory(cpp_23_modules)
