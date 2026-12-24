@@ -42,16 +42,8 @@ target_compile_definitions(fmt-module PRIVATE
 set_property(TARGET fmt-module PROPERTY CXX_SCAN_FOR_MODULES ON)
 CPMAddPackage("gh:nlohmann/json@3.12.0")
 CPMAddPackage("gh:catchorg/Catch2@3.16.1")
-set_target_properties(Catch2 PROPERTIES
-    UNITY_BUILD ON
-    UNITY_BUILD_BATCH_SIZE 16
-)
 CPMAddPackage("gh:google/googletest@1.18.0")
 CPMAddPackage("gh:SRombauts/SQLiteCpp#3.4.0")
-set_target_properties(SQLiteCpp PROPERTIES
-    UNITY_BUILD ON
-    UNITY_BUILD_BATCH_SIZE 16
-)
 CPMAddPackage("gh:gsl-lite/gsl-lite@1.1.1")
 CPMFindPackage(
         NAME mp-units
@@ -63,9 +55,11 @@ CPMFindPackage(
         EXCLUDE_FROM_ALL YES
         OPTIONS
         "MP_UNITS_BUILD_INSTALL OFF"
-        "MP_UNITS_USE_LIBFMT ON"
-#        "MP_UNITS_BUILD_CXX_MODULES ON"
+        "MP_UNITS_BUILD_CXX_MODULES ON"
+        "MP_UNITS_BUILD_IMPORT_STD ON"
+        "MP_UNITS_API_CONTRACTS NONE"
 )
+set_property(TARGET mp-units-core PROPERTY CXX_SCAN_FOR_MODULES ON)
 
 add_subdirectory(jthread)
 add_subdirectory(Threads)
@@ -90,3 +84,4 @@ add_subdirectory(statemachine)
 add_subdirectory(slow_copy)
 add_subdirectory(mp-units-examples)
 add_subdirectory(cpp_23_modules)
+add_subdirectory(galois)

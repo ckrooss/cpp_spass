@@ -1,10 +1,5 @@
-#include <mp-units/systems/si.h>
-#include <mp-units/systems/usc.h>
-#include <mp-units/systems/isq.h>
-#include <mp-units/core.h>
-#include <mp-units/utility/uncertain.h>
-#include <print>
-//import mp_units;
+import std;
+import mp_units;
 
 using namespace mp_units;
 using namespace mp_units::si::unit_symbols;
