@@ -2,9 +2,7 @@
 #include "item.h"
 #include "iterator.h"
 
-#include <vector>
-#include <string>
-#include <string_view>
+import std;
 
 class Container {
   public:

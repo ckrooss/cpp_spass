@@ -1,8 +1,7 @@
 #include "allocator.h"
 
 #include <gtest/gtest.h>
-#include <new>
-#include <string_view>
+import std;
 
 struct TestStruct {
     int id;

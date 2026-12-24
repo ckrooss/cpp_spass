@@ -1,5 +1,5 @@
 #include <cstdint>
-#include <type_traits>
+import std;
 
 //#define DEBUG
 #ifdef DEBUG

@@ -1,6 +1,4 @@
-#include <iostream>
-#include <vector>
-#include <map>
+import std;
 using std::cout;
 using std::endl;
 using std::string;
@@ -15,18 +13,16 @@ struct Container {
 };
 
 void doPushBack23(auto&& container, auto&& value)
-requires requires { container.push_back(value); }
+    requires requires { container.push_back(value); }
 {
     container.push_back(value);
 }
 
-auto doPushBack11(auto&& container, auto&& value) -> std::void_t<decltype(container.push_back(value))>
-{
+auto doPushBack11(auto&& container, auto&& value) -> std::void_t<decltype(container.push_back(value))> {
     container.push_back(value);
 }
 
-void doPushBackPlain(auto&& container, auto&& value)
-{
+void doPushBackPlain(auto&& container, auto&& value) {
     container.push_back(value);
 }
 
@@ -44,6 +40,4 @@ int main() {
     //doPushBack11(m, 3);
     //doPushBack23(m, 3);
     //doPushBackPlain(m, 3);
-
-
 }

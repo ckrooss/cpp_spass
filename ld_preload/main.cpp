@@ -1,5 +1,5 @@
-#include <iostream>
 #include "lib.hpp"
+import std;
 
 int main() {
     auto d = get_data();

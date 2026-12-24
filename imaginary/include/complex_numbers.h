@@ -1,5 +1,5 @@
 #pragma once
-#include <string>
+import std;
 
 class Complex {
   public:

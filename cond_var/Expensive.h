@@ -1,4 +1,4 @@
-#include <iostream>
+import std;
 
 #pragma once
 class Expensive {

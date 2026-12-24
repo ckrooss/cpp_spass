@@ -1,11 +1,5 @@
-#include <iostream>
-#include <meta>
 #include <nlohmann/json.hpp>
-#include <ranges>
-#include <string>
-#include <string_view>
-#include <type_traits>
-#include <utility>
+import std;
 
 namespace meta = std::meta;
 using std::string_view;
@@ -32,10 +26,12 @@ struct User {
     [[= Skip{}]] std::string cached_token;
     Role role;
     Address address;
-    std::vector<int> sizes; 
+    std::vector<int> sizes;
 };
 
-consteval bool skip(meta::info m) { return meta::annotation_of_type<Skip>(m).has_value(); }
+consteval bool skip(meta::info m) {
+    return meta::annotation_of_type<Skip>(m).has_value();
+}
 
 consteval string_view json_key(meta::info m) {
     if (auto r = meta::annotation_of_type<Rename>(m))
@@ -51,9 +47,9 @@ void to_json(json& j, const T& obj) {
     std::cout << "to_json(" << meta::identifier_of(^^T) << ")" << std::endl;
     j = json::object();
     constexpr auto ctx = meta::access_context::current();
-    template for (constexpr auto m :
-                  std::define_static_array(meta::nonstatic_data_members_of(^^T, ctx))) {
-        if constexpr (!skip(m)) j[std::string(json_key(m))] = obj.[:m:];  // recurses via ADL
+    template for (constexpr auto m : std::define_static_array(meta::nonstatic_data_members_of(^^T, ctx))) {
+        if constexpr (!skip(m))
+            j[std::string(json_key(m))] = obj.[:m:]; // recurses via ADL
     }
 }
 
@@ -74,7 +70,7 @@ void to_json(json& j, E e) {
 
 int main() {
     Address a{"Cuxhaven", "Strandstraße"};
-    User u{4, "Hans", "secret", Role::admin, a, {1,2,3,4,5}};
+    User u{4, "Hans", "secret", Role::admin, a, {1, 2, 3, 4, 5}};
 
     std::cout << json(u).dump() << std::endl;
 }

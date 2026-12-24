@@ -1,5 +1,5 @@
 #include <Visitor.h>
-#include <iostream>
+import std;
 
 Visitor::Visitor() {
     std::cout << "Visitor::Visitor()" << std::endl;

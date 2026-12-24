@@ -1,5 +1,5 @@
 #pragma once
-#include <iostream>
+import std;
 
 #define PRINT_FN std::cout << __PRETTY_FUNCTION__ << std::endl;
 struct CookingLimitReached {};

@@ -1,7 +1,7 @@
 #include "container.h"
-#include <iostream>
-#include <ranges>
 #include <gtest/gtest.h>
+
+import std;
 
 struct ContainerTest : ::testing::Test {
     virtual void SetUp() {

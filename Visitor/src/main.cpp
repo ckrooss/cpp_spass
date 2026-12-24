@@ -1,7 +1,6 @@
 #include <Bilanzposten.h>
 #include <Visitor.h>
-#include <iostream>
-#include <memory>
+import std;
 
 int main() {
     Fahrzeug a = Fahrzeug(50.0, 3);

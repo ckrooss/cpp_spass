@@ -1,5 +1,5 @@
-import std;
 #include <cassert>
+import std;
 
 #define NVEC 100000000
 

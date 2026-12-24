@@ -1,8 +1,5 @@
-#include <iostream>
-#include <thread>
-#include <vector>
-#include <atomic>
 #include <cassert>
+import std;
 
 using namespace std::chrono_literals;
 

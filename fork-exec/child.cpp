@@ -1,7 +1,4 @@
-#include <iostream>
-#include <unistd.h>
-#include <chrono>
-#include <thread>
+import std;
 
 using namespace std::literals::chrono_literals;
 

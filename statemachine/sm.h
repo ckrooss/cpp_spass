@@ -1,6 +1,5 @@
 #pragma once
-#include <iostream>
-#include <variant>
+import std;
 
 template <typename... Ts>
 struct Overload : Ts... {
@@ -25,47 +24,54 @@ struct WarningMessage {
 
 struct StateMachine {
     struct Idle {
-        Idle() {PRINT_FN}
-        ~Idle() {PRINT_FN}
+        Idle() {
+            PRINT_FN
+        }
+        ~Idle() {
+            PRINT_FN
+        }
     };
     struct WarningShown {
-        WarningShown() {PRINT_FN}
-        ~WarningShown() {PRINT_FN}
+        WarningShown() {
+            PRINT_FN
+        }
+        ~WarningShown(){PRINT_FN}
 
         WarningMessage m_msg;
     };
 
     std::variant<Idle*, WarningShown*> m_state = new Idle();
 
-    template<typename State>
+    template <typename State>
     void transition() {
-        std::visit([](auto* state) {
-            delete state;
-        }, m_state);
+        std::visit([](auto* state) { delete state; }, m_state);
         m_state = new State();
     }
 
     constexpr void process_event([[maybe_unused]] const eCookingLimitReached& event) {
-        std::visit(Overload{
-            [&](Idle*) { PRINT_FN; transition<WarningShown>(); },
-            [] (auto&) {PRINT_FN}
-        }, m_state);
+        std::visit(Overload{[&](Idle*) {
+                                PRINT_FN;
+                                transition<WarningShown>();
+                            },
+                            [](auto&) { PRINT_FN }},
+                   m_state);
     }
 
     constexpr void process_event([[maybe_unused]] const eWarningAccepted& event) {
-        std::visit(Overload{
-            [&](WarningShown*) { PRINT_FN; transition<Idle>(); },
-            [] (auto&) {PRINT_FN}
-        }, m_state);
+        std::visit(Overload{[&](WarningShown*) {
+                                PRINT_FN;
+                                transition<Idle>();
+                            },
+                            [](auto&) { PRINT_FN }},
+                   m_state);
     }
 
     void update(int cookingTime) {
-        if(cookingTime > 300) {
+        if (cookingTime > 300) {
             process_event(eCookingLimitReached{});
         }
     }
 };
-
 
 int main() {
     StateMachine sm;

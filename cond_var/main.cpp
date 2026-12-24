@@ -1,14 +1,5 @@
 #include "Expensive.h"
-#include <atomic>
-#include <cassert>
-#include <chrono>
-#include <condition_variable>
-#include <iostream>
-#include <mutex>
-#include <pthread.h>
-#include <string>
-#include <thread>
-#include <vector>
+import std;
 
 using namespace std;
 using namespace std::literals::chrono_literals;

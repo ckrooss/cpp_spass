@@ -1,5 +1,5 @@
 #include <syslog.h>
-#include <string>
+import std;
 
 int main() {
     std::string MSG_EMERG = "MSG_EMERG";

@@ -1,5 +1,4 @@
 add_executable(statemachine
-    sm.cpp
     main.cpp
 )
 

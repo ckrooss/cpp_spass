@@ -4,5 +4,5 @@ add_executable(jthread
 
 target_link_libraries(jthread
     pthread
-    fmt::fmt
+    fmt::fmt-module
 )

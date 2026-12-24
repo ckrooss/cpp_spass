@@ -1,8 +1,5 @@
 #pragma once
-#include <vector>
-#include <string>
-#include <string_view>
-#include <ostream>
+import std;
 
 class Item {
   public:

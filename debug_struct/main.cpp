@@ -1,6 +1,4 @@
-#include <vector>
-#include <stdint.h>
-#include <iostream>
+import std;
 
 using std::cout;
 using std::endl;

@@ -1,6 +1,5 @@
-#include <iostream>
-using namespace std;
+import std;
 
 extern "C" void module() {
-    cout << "Hello from modB" << endl;
+    std::cout << "Hello from modB" << std::endl;
 }

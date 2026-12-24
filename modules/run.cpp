@@ -1,11 +1,9 @@
-#include <iostream>
 #include <dlfcn.h>
-
-using namespace std;
+import std;
 
 int main(int argc, char* argv[]) {
     if (argc == 1) {
-        cout << "Usage: " << argv[0] << " modules..." << endl;
+        std::cout << "Usage: " << argv[0] << " modules..." << std::endl;
         return 1;
     }
     for (int i = 1; i < argc; i++) {
@@ -15,7 +13,7 @@ int main(int argc, char* argv[]) {
             module();
             dlclose(shared_lib);
         } else {
-            cout << "Error loading " << argv[i] << endl;
+            std::cout << "Error loading " << argv[i] << std::endl;
         }
     }
     return 0;

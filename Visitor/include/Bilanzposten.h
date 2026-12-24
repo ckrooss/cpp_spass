@@ -1,6 +1,6 @@
 #pragma once
 #include <Visitor.h>
-#include <memory>
+import std;
 
 class Visitor;
 

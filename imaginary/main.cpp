@@ -1,5 +1,5 @@
 #include "complex_numbers.h"
-#include <fmt/format.h>
+import fmt;
 
 using namespace std;
 

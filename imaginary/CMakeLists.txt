@@ -1,5 +1,5 @@
 add_executable(imaginary main.cpp)
-target_link_libraries(imaginary PUBLIC fmt::fmt)
+target_link_libraries(imaginary PUBLIC fmt::fmt-module)
 include_directories(include)
 
 add_executable(imaginary-catch tests/imaginary_catch.cpp)

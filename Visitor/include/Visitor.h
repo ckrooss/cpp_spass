@@ -1,7 +1,6 @@
 #pragma once
 #include <Bilanzposten.h>
-#include <iostream>
-#include <string>
+import std;
 
 class Gebaude;
 class Fahrzeug;

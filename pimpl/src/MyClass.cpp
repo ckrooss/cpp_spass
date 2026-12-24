@@ -1,5 +1,5 @@
 #include "MyClass.h"
-#include <iostream>
+import std;
 
 class MyClass::MyClass_p {
   public:

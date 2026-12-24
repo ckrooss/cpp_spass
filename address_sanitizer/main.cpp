@@ -1,8 +1,4 @@
-#include <iostream>
-#include <map>
-#include <string>
-#include <vector>
-#include <memory>
+import std;
 
 using namespace std;
 using Data = vector<string>;

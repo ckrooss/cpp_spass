@@ -1,6 +1,5 @@
 #pragma once
-#include <iterator>
-#include <functional>
+import std;
 
 template <typename T>
 class FilterIterator {
