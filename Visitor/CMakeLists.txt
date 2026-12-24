@@ -1,9 +1,7 @@
-project(visitor_test)
-
-add_executable(${PROJECT_NAME}
+add_executable(visitor_test
   src/main.cpp
   src/Visitor.cpp
   src/Bilanzposten.cpp
 )
 
-include_directories(include)
+target_include_directories(visitor_test PUBLIC include)

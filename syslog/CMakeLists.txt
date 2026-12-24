@@ -1,5 +1,1 @@
-project(log_syslog)
-
-add_executable(${PROJECT_NAME}
-    main.cpp
-)
+add_executable(log_syslog main.cpp)

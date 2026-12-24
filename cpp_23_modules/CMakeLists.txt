@@ -1,7 +1,3 @@
-cmake_minimum_required(VERSION 4.5)
-
-project(std_module_example LANGUAGES CXX)
-
 add_library(bar)
 target_sources(bar
     PUBLIC

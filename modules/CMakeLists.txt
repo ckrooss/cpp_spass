@@ -1,18 +1,11 @@
-project(modules)
+add_executable(run run.cpp)
 
-add_executable(run
-    run.cpp)
-
-add_library(modA
-    SHARED
+add_library(modA SHARED
     modA.cpp
 )
 
-add_library(modB
-    SHARED
+add_library(modB SHARED
     modB.cpp
 )
 
-target_link_libraries(run
-    dl
-)
+target_link_libraries(run PUBLIC dl)

@@ -1,0 +1,6 @@
+if(CMAKE_CXX_STANDARD EQUAL 26)
+    add_executable(enum_names enum_names.cpp)
+    add_executable(json_serialization json_serialization.cpp)
+    add_executable(member_names member_names.cpp)
+    add_executable(static_vectors static_vectors.cpp)
+endif()

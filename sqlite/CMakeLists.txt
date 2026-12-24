@@ -1,12 +1,8 @@
-project(sqlite_test)
+add_executable(sqlite_test main.cpp)
 
-add_executable(${PROJECT_NAME}
-    main.cpp
-)
-
-target_link_libraries(${PROJECT_NAME}
+target_link_libraries(sqlite_test
     SQLiteCpp
     sqlite3
 )
 
-target_compile_options(${PROJECT_NAME} PUBLIC -fexceptions)
+target_compile_options(sqlite_test PUBLIC -fexceptions)

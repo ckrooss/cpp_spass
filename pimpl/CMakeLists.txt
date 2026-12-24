@@ -1,11 +1,6 @@
-project(modules)
-
-add_executable(main
+add_executable(modules
     src/main.cpp
     src/MyClass.cpp
 )
 
-target_include_directories(main
-    PUBLIC
-    include
-)
+target_include_directories(modules PRIVATE include)

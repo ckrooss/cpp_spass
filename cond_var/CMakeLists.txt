@@ -1,8 +1,2 @@
-project(cond_var)
-add_executable(${PROJECT_NAME}
-    main.cpp
-)
-
-target_link_libraries(${PROJECT_NAME}
-    pthread
-)
+add_executable(cond_var main.cpp)
+target_link_libraries(cond_var pthread)

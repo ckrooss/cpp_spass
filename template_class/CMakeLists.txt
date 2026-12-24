@@ -1,5 +1,1 @@
-project(template_class)
-
-add_executable(${PROJECT_NAME}
-    main.cpp
-)
+add_executable(template_class main.cpp)

@@ -1,5 +1,1 @@
-project(slow_copy)
-
-add_executable(${PROJECT_NAME}
-    main.cpp
-)
+add_executable(slow_copy main.cpp)

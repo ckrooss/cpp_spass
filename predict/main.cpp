@@ -1,15 +1,5 @@
-#include <algorithm>
-#include <atomic>
+import std;
 #include <cassert>
-#include <chrono>
-#include <future>
-#include <iostream>
-#include <numeric>
-#include <random>
-#include <thread>
-#include <utility>
-#include <vector>
-#include <array>
 
 #define NVEC 100000000
 
@@ -67,7 +57,7 @@ size_t regular_for_omp(const vector<uint8_t>& _data) {
     array<size_t, nthreads> cnt = {0};
 
 #ifdef _OPENMP
-    #pragma omp parallel for
+#pragma omp parallel for
 #endif
     for (int i = 0; i < nthreads; ++i) {
         for (size_t idx = i; idx < NVEC; idx += nthreads) {

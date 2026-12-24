@@ -1,5 +1,2 @@
-project(predict)
-
-add_executable(${PROJECT_NAME}
-    main.cpp
-)
+add_executable(predict main.cpp)
+enable_modules(predict)

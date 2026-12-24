@@ -1,7 +1,5 @@
-project(fmtlog)
-add_executable(${PROJECT_NAME}
+add_executable(fmtlog
     main.cpp
     fmtlog.cpp
-    #fmtlog_syslog.cpp
 )
-target_link_libraries(${PROJECT_NAME} fmt::fmt)
+target_link_libraries(fmtlog fmt::fmt)

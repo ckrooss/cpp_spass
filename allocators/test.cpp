@@ -25,7 +25,6 @@ class AllocatorTest : public testing::Test {
     }
 
     ArrayAllocator<int> alloc;
-
 };
 
 TEST_F(AllocatorTest, allocate_single) {

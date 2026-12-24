@@ -1,4 +1,6 @@
 {
     "cmake.options.statusBarVisibility": "compact",
-    "editor.formatOnSave": true
+    "editor.formatOnSave": true,
+"cmake.allowUnsupportedPresetsVersions": true,
+"cmake.useCMakePresets": "always"
 }

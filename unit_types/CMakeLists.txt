@@ -1,2 +1,1 @@
-project(unit_types)
-add_executable(${PROJECT_NAME} main.cpp)
+add_executable(unit_types main.cpp)

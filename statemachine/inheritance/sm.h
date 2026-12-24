@@ -1,4 +1,4 @@
-#pragma once 
+#pragma once
 #include <iostream>
 
 #define PRINT_FN std::cout << __PRETTY_FUNCTION__ << std::endl;
@@ -10,7 +10,8 @@ struct CleaningFinished {};
 
 struct StateMachine;
 struct State {
-    State(StateMachine& sm) : m_sm(sm) {}
+    State(StateMachine& sm) : m_sm(sm) {
+    }
     virtual ~State() noexcept = default;
     virtual void exit() {};
     virtual void entry() {};
@@ -19,30 +20,28 @@ struct State {
     virtual void process(const LockAccepted&) {};
     virtual void process(const CleaningFinished&) {};
     virtual void process(const WarningAccepted&) {};
-    virtual void update();
+    virtual void update() {};
 
     StateMachine& m_sm;
 };
 
 struct StateMachine {
-    template<typename S>
+    template <typename S>
     void change_state() {
-        if(m_state) {
+        if (m_state) {
             m_state->exit();
         }
         m_state = new S(*this);
         m_state->entry();
     }
 
-    template<typename E>
+    template <typename E>
     void process_event(const E& event) {
         m_state->process(event);
     }
 
     State* m_state{nullptr};
 };
-
-
 
 struct Idle;
 struct WarningShown;
@@ -53,7 +52,7 @@ struct Idle : public State {
     void entry() override {
         PRINT_FN
     }
-    
+
     void exit() override {
         PRINT_FN
     }

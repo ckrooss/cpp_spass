@@ -5,22 +5,21 @@
 #include <cassert>
 #include <new>
 #include <vector>
-#include <fmt/format.h>
-#include <fmt/std.h>
-#include <fmt/ranges.h>
 
-template<typename T>
+import fmt;
+
+template <typename T>
 struct Allocation {
-    T *begin;
+    T* begin;
     std::size_t size;
 };
 
-template<typename T>
-auto format_as(const Allocation<T> &o) {
+template <typename T>
+auto format_as(const Allocation<T>& o) {
     return fmt::format("Allocation(begin={}, size={})", static_cast<void*>(o.begin), o.size);
 }
 
-template<typename T>
+template <typename T>
 struct ArrayAllocator {
     using value_type = T;
     std::size_t m_max_size;
@@ -46,12 +45,11 @@ struct ArrayAllocator {
         std::ptrdiff_t offset = (new_data - m_data);
         m_data = new_data;
 
-        for (auto&& it: m_allocations) {
+        for (auto&& it : m_allocations) {
             it.begin += offset;
         }
 
         return *this;
-
     }
 
     ArrayAllocator(ArrayAllocator&& other) noexcept {
@@ -75,7 +73,7 @@ struct ArrayAllocator {
         m_data = nullptr;
     }
 
-    void deallocate(T *p, std::size_t n) {
+    void deallocate(T* p, std::size_t n) {
         fmt::println("deallocate(p={}, n={})", (void*)p, n);
 
         for (auto it = m_allocations.begin(); it != m_allocations.end();) {
@@ -92,11 +90,11 @@ struct ArrayAllocator {
         }
     }
 
-    [[nodiscard]] T *allocate(std::size_t n) {
+    [[nodiscard]] T* allocate(std::size_t n) {
         fmt::println("allocate({})", n);
         auto* begin = m_data;
 
-        for (auto&& alloc: m_allocations) {
+        for (auto&& alloc : m_allocations) {
             begin = alloc.begin + alloc.size;
         }
 

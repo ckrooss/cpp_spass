@@ -1,7 +1,6 @@
-cmake_minimum_required(VERSION 3.23)
-project(statemachine)
-
-add_executable(${PROJECT_NAME}
+add_executable(statemachine
     sm.cpp
     main.cpp
 )
+
+add_subdirectory(inheritance)
