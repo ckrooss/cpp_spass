@@ -10,7 +10,8 @@
         "CMAKE_C_COMPILER": "/opt/homebrew/opt/llvm/bin/clang",
         "CMAKE_CXX_COMPILER": "/opt/homebrew/opt/llvm/bin/clang++",
         "CMAKE_CXX_STDLIB_MODULES_JSON": "/opt/homebrew/opt/llvm/lib/c++/libc++.modules.json",
-        "CPM_SOURCE_CACHE": "$env{HOME}/.cache/CPM"
+        "CPM_SOURCE_CACHE": "$env{HOME}/.cache/CPM",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
       }
     },
     {

@@ -1,6 +1,26 @@
 {
-    "cmake.options.statusBarVisibility": "compact",
     "editor.formatOnSave": true,
-"cmake.allowUnsupportedPresetsVersions": true,
-"cmake.useCMakePresets": "always"
+    "cmake.allowUnsupportedPresetsVersions": true,
+    "cmake.useCMakePresets": "always",
+    "cmake.options.statusBarVisibility": "hidden",
+    "cmake.options.advanced": {
+        "configurePreset": {
+            "statusBarVisibility": "compact"
+        },
+        "buildPreset": {
+            "statusBarVisibility": "compact"
+        },
+        "buildTarget": {
+            "statusBarVisibility": "compact"
+        },
+        "launch": {
+            "statusBarVisibility": "hidden"
+        },
+        "debug": {
+            "statusBarVisibility": "icon"
+        },
+        "launchTarget": {
+            "statusBarVisibility": "compact"
+        }
+    }
 }

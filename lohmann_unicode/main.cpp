@@ -1,5 +1,5 @@
-import nlohmann.json;
 import std;
+import nlohmann.json;
 
 int main() {
     using json = nlohmann::json;
@@ -9,8 +9,8 @@ int main() {
     j["b"] = u8"y\u0004w";
     j["c"] = u8"z\u000Ae";
 
-    for (const auto& [key, value] : j.items()) {
-        std::cout << key << " = " << value << std::endl;
+    for (const auto& el : j.items()) {
+        std::cout << el.key() << " = " << el.value() << std::endl;
     }
 
     std::cout << j.dump(4) << std::endl;
