@@ -1,61 +1,60 @@
 #include "Expensive.h"
 import std;
 
-using namespace std;
 using namespace std::literals::chrono_literals;
 
 constexpr int NTHREADS = 5;
 constexpr int NWORK = 100;
 constexpr int BATCH = 5;
 
-static mutex g_mutex;
-static condition_variable g_cond;
-static atomic_bool g_shutdown;
-static vector<Expensive> g_work;
+static std::mutex g_mutex;
+static std::condition_variable g_cond;
+static std::atomic_bool g_shutdown;
+static std::vector<Expensive> g_work;
 
-void log(const string& msg) {
+void log(const std::string& msg) {
     // Lock mutex to prevent data races on cout
-    static mutex g_cout_mutex;
-    lock_guard cm{g_cout_mutex};
-    cout << "[" << this_thread::get_id() << "]"
-         << " " << msg << endl;
+    static std::mutex g_cout_mutex;
+    std::scoped_lock cm{g_cout_mutex};
+    std::cout << "[" << std::this_thread::get_id() << "]"
+              << " " << msg << "\n";
 }
 
-string vec2str(const vector<Expensive>& data) {
+std::string vec2str(const std::vector<Expensive>& data) {
     // [1,2,3] -> "[1,2,3]"
-    string out = "[";
+    std::string out = "[";
     for (const auto& d : data) {
-        out += to_string(d.m_idx) + ",";
+        out += std::to_string(d.m_idx) + ",";
     }
     out.erase(out.end() - 1);
-    out += "]";
+    out += ']';
     return out;
 }
 
 void shutdown() {
-    lock_guard lock{g_mutex};
+    std::scoped_lock lock{g_mutex};
     g_shutdown = true;
     g_cond.notify_all();
 }
 
 void block() {
-    vector<Expensive> my_work{};
+    std::vector<Expensive> my_work{};
 
     while (true) {
         // Critical region -> wait for notification and pop data from vector
         {
-            unique_lock<mutex> lock{g_mutex};
+            std::unique_lock<std::mutex> lock{g_mutex};
             if (g_shutdown) {
                 break;
             }
             g_cond.wait(lock, []() { return g_shutdown || !g_work.empty(); });
 
             if (g_work.size() < BATCH) {
-                log("some work available - taking all " + to_string(g_work.size()));
+                log("some work available - taking all " + std::to_string(g_work.size()));
                 my_work = std::move(g_work);
                 g_work.clear();
             } else {
-                log("lot of work available, taking a chunk of " + to_string(BATCH));
+                log("lot of work available, taking a chunk of " + std::to_string(BATCH));
                 auto it = next(g_work.begin(), BATCH);
                 std::move(g_work.begin(), it, back_inserter(my_work));
                 g_work.erase(g_work.begin(), it);
@@ -63,7 +62,7 @@ void block() {
         }
 
         log("Batch: " + vec2str(my_work));
-        this_thread::sleep_for(10ms);
+        std::this_thread::sleep_for(10ms);
         my_work.clear();
     }
 }
@@ -71,16 +70,16 @@ void block() {
 int main() {
     log("Starting...");
     g_shutdown = false;
-    thread threads[NTHREADS];
+    std::array<std::jthread, NTHREADS> threads;
 
     // spin up threads
     for (auto& t : threads) {
-        t = thread{block};
+        t = std::jthread{block};
     }
 
     // supply some work
     for (int i = 0; i < NWORK; i++) {
-        lock_guard lock{g_mutex};
+        std::scoped_lock lock{g_mutex};
         g_work.emplace_back(i);
         g_cond.notify_one();
     }
@@ -88,20 +87,15 @@ int main() {
     // wait for work to finish
     while (true) {
         {
-            unique_lock lock{g_mutex};
+            std::unique_lock lock{g_mutex};
             if (g_work.empty()) {
                 break;
             }
         }
-        this_thread::sleep_for(10ms);
+        std::this_thread::sleep_for(10ms);
         g_cond.notify_one();
     }
 
     shutdown();
     log("waiting for threads to finish");
-    for (auto& t : threads) {
-        if (t.joinable()) {
-            t.join();
-        }
-    }
 }

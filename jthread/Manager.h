@@ -19,7 +19,7 @@ class Manager {
 
     void add_work(int n) {
         {
-            std::lock_guard lk{m_mtx};
+            std::scoped_lock lk{m_mtx};
             m_q.push_front(n);
         }
         m_cv.notify_one(); // Testen ob besser ohne lock notify

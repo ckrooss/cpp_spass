@@ -8,13 +8,13 @@ class Expensive {
     }
 
     Expensive(const Expensive& other) = delete;
-    Expensive(Expensive&& other) {
+    Expensive(Expensive&& other) noexcept {
         m_idx = other.m_idx;
     }
 
     Expensive& operator=(const Expensive& other) = delete;
-    Expensive& operator=(Expensive&& other) {
-        m_idx = std::move(other.m_idx);
+    Expensive& operator=(Expensive&& other) noexcept {
+        m_idx = other.m_idx;
         return *this;
     }
 

@@ -3,7 +3,7 @@ import std;
 
 int main(int argc, char* argv[]) {
     if (argc == 1) {
-        std::cout << "Usage: " << argv[0] << " modules..." << std::endl;
+        std::cout << "Usage: " << argv[0] << " modules...\n";
         return 1;
     }
     for (int i = 1; i < argc; i++) {
@@ -13,7 +13,7 @@ int main(int argc, char* argv[]) {
             module();
             dlclose(shared_lib);
         } else {
-            std::cout << "Error loading " << argv[i] << std::endl;
+            std::cout << "Error loading " << argv[i] << "\n";
         }
     }
     return 0;

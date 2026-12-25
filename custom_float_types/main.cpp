@@ -73,11 +73,11 @@ struct FP64 {
 };
 
 template <typename F>
-class minifloat {
+class MiniFloat {
   public:
-    using storage = typename F::storage;
+    using storage = F::storage;
 
-    constexpr explicit minifloat(float f) {
+    constexpr explicit MiniFloat(float f) {
         println("-> {}(f={})", __PRETTY_FUNCTION__, f);
         storage s;
         if (f < 0) {
@@ -130,14 +130,14 @@ class minifloat {
         return f * ipow<storage>(BASE, e);
     }
 
-    [[nodiscard]] constexpr minifloat operator+(const minifloat& other) const {
+    [[nodiscard]] constexpr MiniFloat operator+(const MiniFloat& other) const {
         // Convert both to float, add, and convert back
         // This is not the most efficient approach, but it's correct
         // A more optimized version would operate directly on the bit representation
-        return minifloat(to_float() + other.to_float());
+        return MiniFloat(to_float() + other.to_float());
     }
 
-    [[nodiscard]] constexpr bool operator==(const minifloat& other) const {
+    [[nodiscard]] constexpr bool operator==(const MiniFloat& other) const {
         return data == other.data;
     }
 
@@ -151,7 +151,7 @@ class minifloat {
 
 int main() {
     constexpr float val{3.145};
-    constexpr minifloat<FP8> mf{val};
+    constexpr MiniFloat<FP8> mf{val};
     constexpr float val2 = mf.to_float();
 #ifdef DEBUG
     fmt::print("{} => {}\n\n", val, val2);
@@ -160,16 +160,16 @@ int main() {
     return val2 > 2.0;
 }
 
-static_assert(minifloat<FP8>(1.0).to_float() == 1.0);
-static_assert(minifloat<FP16>(1.0).to_float() == 1.0);
-static_assert(minifloat<FP32>(1.0).to_float() == 1.0);
-static_assert(minifloat<FP64>(1.0).to_float() == 1.0);
+static_assert(MiniFloat<FP8>(1.0).to_float() == 1.0);
+static_assert(MiniFloat<FP16>(1.0).to_float() == 1.0);
+static_assert(MiniFloat<FP32>(1.0).to_float() == 1.0);
+static_assert(MiniFloat<FP64>(1.0).to_float() == 1.0);
 
-static_assert(minifloat<FP8>(3.145f).to_float() == 3.0f);
-static_assert(minifloat<FP16>(3.145f).to_float() == 3.14453125f);
-static_assert(minifloat<FP32>(3.145f).to_float() == 3.14499998f);
-static_assert(minifloat<FP64>(3.145f).to_float() == 3.14499998f);
+static_assert(MiniFloat<FP8>(3.145f).to_float() == 3.0f);
+static_assert(MiniFloat<FP16>(3.145f).to_float() == 3.14453125f);
+static_assert(MiniFloat<FP32>(3.145f).to_float() == 3.14499998f);
+static_assert(MiniFloat<FP64>(3.145f).to_float() == 3.14499998f);
 
 // Test operator+
-static_assert((minifloat<FP32>(1.0f) + minifloat<FP32>(2.0f)).to_float() == 3.0f);
-static_assert((minifloat<FP16>(1.5f) + minifloat<FP16>(2.5f)).to_float() == 4.0f);
+static_assert((MiniFloat<FP32>(1.0f) + MiniFloat<FP32>(2.0f)).to_float() == 3.0f);
+static_assert((MiniFloat<FP16>(1.5f) + MiniFloat<FP16>(2.5f)).to_float() == 4.0f);

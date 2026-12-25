@@ -39,7 +39,7 @@ class Complex {
     }
 
     [[nodiscard]] constexpr int abs() const {
-        return m_real * m_real + m_imag * m_imag;
+        return (m_real * m_real) + (m_imag * m_imag);
     }
 
     [[nodiscard]] constexpr int imag() const {
@@ -55,11 +55,11 @@ class Complex {
     int m_imag = 0;
 };
 
-[[nodiscard]] constexpr inline Complex operator""_im(const unsigned long long n) {
+[[nodiscard]] constexpr Complex operator""_im(const unsigned long long n) {
     return Complex{0, static_cast<int>(n)};
 }
 
-[[nodiscard]] constexpr inline Complex operator""_r(const unsigned long long n) {
+[[nodiscard]] constexpr Complex operator""_r(const unsigned long long n) {
     return Complex{static_cast<int>(n), 0};
 }
 

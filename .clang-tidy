@@ -6,6 +6,7 @@ Checks: >
   performance-*,
   readability-*,
   -modernize-use-trailing-return-type,
+  -readability-identifier-length,
   -readability-magic-numbers,
   -readability-else-after-return,
   -readability-braces-around-statements,
@@ -31,7 +32,7 @@ CheckOptions:
   - key: readability-identifier-naming.TemplateParameterCase
     value: CamelCase
   - key: readability-identifier-naming.TypeAliasCase
-    value: CamelCase
+    value: lower_case
   - key: readability-identifier-naming.FunctionCase
     value: lower_case
   - key: readability-identifier-naming.MethodCase

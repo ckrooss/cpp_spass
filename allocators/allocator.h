@@ -35,6 +35,10 @@ struct ArrayAllocator {
     }
 
     ArrayAllocator& operator=(const ArrayAllocator& other) {
+        if (&other == this) {
+            return *this;
+        }
+
         m_data = other.m_data;
         m_allocations = other.m_allocations;
         m_max_size = other.m_max_size;

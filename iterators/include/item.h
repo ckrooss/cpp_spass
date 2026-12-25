@@ -8,9 +8,9 @@ class Item {
     }
 
     Item(const Item& other);
-    Item(Item&& other);
+    Item(Item&& other) noexcept;
     Item& operator=(const Item& other);
-    Item& operator=(Item&& other);
+    Item& operator=(Item&& other) noexcept;
 
     int m_id;
     std::string m_name;

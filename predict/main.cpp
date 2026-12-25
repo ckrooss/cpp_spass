@@ -17,7 +17,7 @@ class Timer {
         auto end = chrono::high_resolution_clock::now();
         auto diff_ms = chrono::duration_cast<chrono::milliseconds>(end - m_start);
 
-        cout << to_string(diff_ms.count()) << " ms" << endl;
+        cout << to_string(diff_ms.count()) << " ms\n";
     }
 };
 
@@ -37,8 +37,8 @@ size_t std_accumulate(const vector<uint8_t>& data) {
     return accumulate(data.begin(), data.end(), static_cast<size_t>(0), add_if_large);
 }
 
-size_t regular_for(const vector<uint8_t>& _data) {
-    const auto* data = _data.data();
+size_t regular_for(const vector<uint8_t>& data_v) {
+    const auto* data = data_v.data();
     size_t cnt{0};
 
     for (size_t idx = 0; idx < NVEC; idx++) {
@@ -50,8 +50,8 @@ size_t regular_for(const vector<uint8_t>& _data) {
     return cnt;
 }
 
-size_t regular_for_omp(const vector<uint8_t>& _data) {
-    const auto* data = _data.data();
+size_t regular_for_omp(const vector<uint8_t>& data_v) {
+    const auto* data = data_v.data();
 
     constexpr int nthreads = 8;
     array<size_t, nthreads> cnt = {0};
@@ -66,11 +66,11 @@ size_t regular_for_omp(const vector<uint8_t>& _data) {
             }
         }
     }
-    return accumulate(cnt.begin(), cnt.end(), 0);
+    return accumulate(cnt.begin(), cnt.end(), 0UL);
 }
 
-size_t regular_for_threads_futures(const vector<uint8_t>& _data) {
-    const auto* data = _data.data();
+size_t regular_for_threads_futures(const vector<uint8_t>& data_v) {
+    const auto* data = data_v.data();
 
     constexpr int nthreads = 8;
     size_t cnt{0};
@@ -92,7 +92,7 @@ size_t regular_for_threads_futures(const vector<uint8_t>& _data) {
     for (int i = 0; i < nthreads; ++i) {
         promise<size_t> p;
         auto fut = p.get_future();
-        threads.push_back({thread(work, i, std::move(p)), std::move(fut)});
+        threads.emplace_back(thread(work, i, std::move(p)), std::move(fut));
     }
 
     for (auto& [thread, fut] : threads) {
@@ -104,8 +104,8 @@ size_t regular_for_threads_futures(const vector<uint8_t>& _data) {
     return cnt;
 }
 
-size_t threads_shared_memory(const vector<uint8_t>& _data) {
-    const auto* data = _data.data();
+size_t threads_shared_memory(const vector<uint8_t>& data_v) {
+    const auto* data = data_v.data();
 
     constexpr int nthreads = 8;
     std::array<size_t, nthreads> cnt = {0};
@@ -120,17 +120,17 @@ size_t threads_shared_memory(const vector<uint8_t>& _data) {
         cnt[start_idx] = l_cnt;
     };
 
-    vector<thread> threads;
+    vector<thread> threads{nthreads};
 
     for (int i = 0; i < nthreads; ++i) {
-        threads.push_back(thread(work, i));
+        threads.emplace_back(work, i);
     }
 
     for (auto& thread : threads) {
         if (thread.joinable())
             thread.join();
     }
-    return std::accumulate(cnt.begin(), cnt.end(), 0);
+    return std::accumulate(cnt.begin(), cnt.end(), 0UL);
 }
 
 size_t iterator_for(const vector<uint8_t>& data) {

@@ -4,7 +4,7 @@ using namespace std;
 using Data = vector<string>;
 
 //Return map[key] if it exists in the map, otherwise return the default value
-const string get_default(const map<string, string>& map, const string& key, const string& dflt) {
+string get_default(const map<string, string>& map, const string& key, const string& dflt) {
     auto pos = map.find(key);
     return (pos != map.end() ? pos->second : dflt);
 }
@@ -12,7 +12,7 @@ const string get_default(const map<string, string>& map, const string& key, cons
 // give me a vector, nicely protected by using shared_ptr
 shared_ptr<Data> get_data() {
     auto data = make_shared<Data>();
-    data->push_back("4");
+    data->emplace_back("4");
     return data;
 }
 
@@ -23,12 +23,12 @@ int main() {
     m.insert(p1);
     m.insert(p2);
 
-    auto& v1 = get_default(m, "key2", "default_value_2");
-    cout << "key2 is: " << v1 << endl;
+    const auto& v1 = get_default(m, "key2", "default_value_2");
+    cout << "key2 is: " << v1 << "\n";
 
-    auto& v2 = get_default(m, "key3", "default_value_3");
-    cout << "key3 is: " << v2 << endl;
+    const auto& v2 = get_default(m, "key3", "default_value_3");
+    cout << "key3 is: " << v2 << "\n";
 
-    auto& d = *get_data();
-    cout << "Data is: " << d[0] << endl;
+    const auto& d = *get_data();
+    cout << "Data is: " << d[0] << "\n";
 }

@@ -7,8 +7,8 @@ class MyClass::MyClass_p {
         m_x = x;
     }
 
-    void fn() {
-        std::cout << "Ahoy = " << std::to_string(m_x) << std::endl;
+    void fn() const {
+        std::cout << "Ahoy = " << std::to_string(m_x) << "\n";
     }
 
   private:
@@ -20,5 +20,5 @@ MyClass::MyClass(int x) {
 }
 
 void MyClass::fn() {
-    return d->fn();
+    d->fn();
 }
