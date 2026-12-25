@@ -1,2 +1,9 @@
+default_configuration = "debug"
+
 [[rules]]
-compile_commands = ["build/debug", "build/release"]
+configuration = "debug"
+compile_commands = ["build/debug"]
+
+[[rules]]
+configuration = "release"
+compile_commands = ["build/release"]
