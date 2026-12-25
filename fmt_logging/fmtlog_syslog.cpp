@@ -3,6 +3,6 @@
 
 namespace fmtlog {
 void output(std::string_view message) {
-  syslog(LOG_ALERT, "%s", message.data());
+    syslog(LOG_ALERT, "%s", message.data());
 }
-}
+} // namespace fmtlog

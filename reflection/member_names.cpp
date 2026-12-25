@@ -32,13 +32,11 @@ using Vec4D = Vector<double, 4>;
 template <typename T>
 consteval auto get_members() {
     std::vector<const char*> names;
-    for (auto member :
-         std::meta::nonstatic_data_members_of(^^T, std::meta::access_context::current())) {
+    for (auto member : std::meta::nonstatic_data_members_of(^^T, std::meta::access_context::current())) {
         names.push_back(std::define_static_string(std::meta::identifier_of(member)));
     }
     for (auto base : std::meta::bases_of(^^T, std::meta::access_context::current())) {
-        for (auto member : std::meta::nonstatic_data_members_of(
-                 std::meta::type_of(base), std::meta::access_context::current())) {
+        for (auto member : std::meta::nonstatic_data_members_of(std::meta::type_of(base), std::meta::access_context::current())) {
             names.push_back(std::define_static_string(std::meta::identifier_of(member)));
         }
     }
@@ -47,18 +45,14 @@ consteval auto get_members() {
 
 template <typename T>
 std::any get_member_value(const T& obj, std::string_view target_name) {
-    template for (constexpr auto member :
-                  std::define_static_array(std::meta::nonstatic_data_members_of(
-                      ^^T, std::meta::access_context::current()))) {
+    template for (constexpr auto member : std::define_static_array(std::meta::nonstatic_data_members_of(^^T, std::meta::access_context::current()))) {
         if (std::meta::identifier_of(member) == target_name) {
             return obj.[:member:];
         }
     }
-    template for (constexpr auto base : std::define_static_array(
-                      std::meta::bases_of(^^T, std::meta::access_context::current()))) {
-        template for (constexpr auto member :
-                      std::define_static_array(std::meta::nonstatic_data_members_of(
-                          std::meta::type_of(base), std::meta::access_context::current()))) {
+    template for (constexpr auto base : std::define_static_array(std::meta::bases_of(^^T, std::meta::access_context::current()))) {
+        template for (constexpr auto member : std::define_static_array(
+                          std::meta::nonstatic_data_members_of(std::meta::type_of(base), std::meta::access_context::current()))) {
             if (std::meta::identifier_of(member) == target_name) {
                 return obj.[:member:];
             }
@@ -69,7 +63,9 @@ std::any get_member_value(const T& obj, std::string_view target_name) {
 
 auto len(const auto& v) {
     int sum = 0;
-    template for (const auto& it : v) { sum += it * it; }
+    template for (const auto& it : v) {
+        sum += it * it;
+    }
     return std::sqrt(sum);
 }
 
@@ -82,7 +78,6 @@ int main() {
 
     Vec4D example{9, 8, 7, 6};
     for (const auto& member : get_members<Vec4D>()) {
-        std::println("example.{} = {}", member,
-                     std::any_cast<double>(get_member_value(example, member)));
+        std::println("example.{} = {}", member, std::any_cast<double>(get_member_value(example, member)));
     }
 }

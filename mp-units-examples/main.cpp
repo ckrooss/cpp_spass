@@ -3,10 +3,9 @@ import mp_units;
 
 using namespace mp_units;
 using namespace mp_units::si::unit_symbols;
-using mp_units::usc::unit_symbols::deg_F;
 using mp_units::isq::thermodynamic_temperature;
+using mp_units::usc::unit_symbols::deg_F;
 using mp_units::utility::uncertain;
-
 
 void controller(QuantityPointOf<thermodynamic_temperature> auto gtIst,
                 QuantityPointOf<thermodynamic_temperature> auto gtSoll,
