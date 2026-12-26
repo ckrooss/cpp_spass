@@ -26,6 +26,7 @@ include(cmake/CCache.cmake)
 include(cmake/Sanitizers.cmake)
 include(cmake/CPM.cmake)
 include(cmake/Dependencies.cmake)
+get_property(dependency_dirs DIRECTORY PROPERTY SUBDIRECTORIES)
 
 set (CMAKE_CXX_SCAN_FOR_MODULES ON)
 add_subdirectory(jthread)
@@ -54,3 +55,5 @@ add_subdirectory(mp-units-examples)
 add_subdirectory(cpp_23_modules)
 add_subdirectory(galois)
 add_subdirectory(iterators)
+
+include(cmake/Examples.cmake)
