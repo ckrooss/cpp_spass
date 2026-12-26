@@ -23,6 +23,7 @@ auto format_as(const Allocation<T>& o) {
 template <typename T>
 struct ArrayAllocator {
     using value_type = T;
+    using propagate_on_container_swap = std::true_type;
     std::size_t m_max_size;
     T* m_data;
     std::vector<Allocation<T>> m_allocations;
@@ -35,6 +36,13 @@ struct ArrayAllocator {
 
     ArrayAllocator(const ArrayAllocator& other) {
         *this = other;
+    }
+
+    // When vectors swap buffers, each buffer must stay with its owning arena.
+    friend void swap(ArrayAllocator& a, ArrayAllocator& b) noexcept {
+        std::swap(a.m_max_size, b.m_max_size);
+        std::swap(a.m_data, b.m_data);
+        a.m_allocations.swap(b.m_allocations);
     }
 
     bool operator==(const ArrayAllocator& other) const {
