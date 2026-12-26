@@ -1,0 +1,28 @@
+name: Linux
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: docker
+    steps:
+      - uses: https://data.forgejo.org/actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Build and run all examples in the devcontainer
+        shell: bash
+        run: |
+          set -euo pipefail
+          image=$(docker build -q .devcontainer)
+          container=$(docker create "$image" bash .forgejo/ci.sh)
+          trap 'docker rm -f "$container" > /dev/null' EXIT
+          git archive HEAD | docker cp - "$container:/project"
+          docker start -a "$container"
+          docker cp "$container:/project/linux.tar.gz" .
+
+      - uses: https://data.forgejo.org/actions/upload-artifact@c6a3b2bd78b3985e4b2f15397fec357f0fd808de # v3.2.2-node20
+        with:
+          name: cpp-spass-linux
+          path: linux.tar.gz
+          if-no-files-found: error
