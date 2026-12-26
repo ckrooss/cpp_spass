@@ -14,7 +14,7 @@
             "statusBarVisibility": "compact"
         },
         "launch": {
-            "statusBarVisibility": "hidden"
+            "statusBarVisibility": "icon"
         },
         "debug": {
             "statusBarVisibility": "icon"

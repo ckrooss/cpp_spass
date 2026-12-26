@@ -8,6 +8,5 @@ export CXX=clang++
 
 rm -rf build
 
-cmake --preset vcpkg
-# CC=clang CXX=clang++ cmake -S . -B build -GNinja
-# time cmake --build build --parallel
+cmake --fresh --preset debug
+cmake --build --preset debug
