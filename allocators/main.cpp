@@ -1,4 +1,6 @@
-#include "allocator.h"
+import allocator;
+using namespace allocator;
+import std;
 
 using value_type = unsigned int;
 using array_vector_t = std::vector<value_type, ArrayAllocator<value_type>>;
