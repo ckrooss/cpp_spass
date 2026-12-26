@@ -1,8 +1,10 @@
 module;
 export module bar;
 import std;
+import baz;
 export namespace bar {
-void print_line(std::string_view sv) {
-    std::cout << sv << "\n";
+void do_bar() {
+    std::cout << "hello from bar" << "\n";
+    baz::do_baz();
 }
 } // namespace bar

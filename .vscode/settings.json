@@ -22,5 +22,6 @@
         "launchTarget": {
             "statusBarVisibility": "compact"
         }
-    }
+    },
+    "explorer.excludeGitIgnore": true
 }

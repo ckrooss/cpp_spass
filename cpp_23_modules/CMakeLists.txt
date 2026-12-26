@@ -1,12 +1,17 @@
+add_library(baz)
+target_sources(baz
+    PUBLIC
+        FILE_SET CXX_MODULES FILES
+            baz.cxx
+)
+
 add_library(bar)
 target_sources(bar
     PUBLIC
         FILE_SET CXX_MODULES FILES
             bar.cxx
 )
-set_property(TARGET bar PROPERTY CXX_SCAN_FOR_MODULES ON)
+target_link_libraries(bar PRIVATE baz)
 
 add_executable(foo foo.cxx)
 target_link_libraries(foo bar fmt::fmt-module)
-
-set_property(TARGET foo PROPERTY CXX_SCAN_FOR_MODULES ON)
