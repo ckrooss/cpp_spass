@@ -1,0 +1,8 @@
+clang
+clang-tools
+ninja-build
+git
+cmake
+gdb
+gcc
+libfmt-dev

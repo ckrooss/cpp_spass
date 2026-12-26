@@ -1,4 +1,6 @@
 FROM debian:sid
 WORKDIR /project
-RUN apt update && apt upgrade -y -q && apt install -y -q clang ninja-build git cmake gdb gcc libfmt-dev
-CMD /bin/bash
+COPY packages.txt /tmp/devcontainer-packages.txt
+RUN apt-get update && apt-get upgrade -y -q \
+    && xargs apt-get install -y -q < /tmp/devcontainer-packages.txt
+CMD ["/bin/bash"]
