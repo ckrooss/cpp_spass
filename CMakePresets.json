@@ -11,7 +11,8 @@
         "CMAKE_CXX_COMPILER": "/opt/homebrew/opt/llvm/bin/clang++",
         "CMAKE_CXX_STDLIB_MODULES_JSON": "/opt/homebrew/opt/llvm/lib/c++/libc++.modules.json",
         "CPM_SOURCE_CACHE": "$env{HOME}/.cache/CPM",
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_BUILD_RPATH_USE_ORIGIN": "ON"
       }
     },
     {
@@ -37,7 +38,8 @@
         "CMAKE_CXX_COMPILER": "clang++",
         "CPM_SOURCE_CACHE": "${sourceDir}/.cpm",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-        "CMAKE_BUILD_TYPE": "Debug"
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_BUILD_RPATH_USE_ORIGIN": "ON"
       }
     }
   ],
